@@ -149,7 +149,7 @@ FILE
     /Users/misao/Projects/personal/flashtorch/flashtorch/utils/__init__.py
 
 
->>> help('flashtorch.saliency')
+>>> help(flashtorch.saliency)
 Help on package flashtorch.saliency in flashtorch:
 
 NAME
