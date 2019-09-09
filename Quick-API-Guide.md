@@ -8,6 +8,8 @@ For now, below are available modules.
   - [Class docstring](#flashtorchutilsimagenet)
 - `flashtorch.saliency.backprop`: `Backprop` class for calculating gradients
   - [Class docstring](#flashtorchsaliencybackprop)
+- `flashtorch.activmax.gradient_ascent`: `GradientAscent` class for activation maximization
+  - [Class docstring](#flashtorchactivmaxgradient_ascent)
 
 You can inspect available functions within each module with built-in Python
 function `help`.
@@ -336,4 +338,155 @@ CLASSES
 
 FILE
     /Users/misao/Projects/personal/flashtorch/flashtorch/saliency/backprop.py
+```
+
+```terminal
+>>> import flashtorch
+>>> help(flashtorch.saliency.gradient_ascent)
+Help on module flashtorch.activmax.gradient_ascent in flashtorch.activmax:
+
+NAME
+    flashtorch.activmax.gradient_ascent
+
+CLASSES
+    builtins.object
+        GradientAscent
+
+    class GradientAscent(builtins.object)
+     |  Provides an interface for activation maximization via gradient descent.
+     |
+     |  This class implements the gradient ascent algorithm in order to perform
+     |  activation maximization with convolutional neural networks (CNN).
+     |
+     |  `Activation maximization <https://pdfs.semanticscholar.org/65d9/94fb778a8d9e0f632659fb33a082949a50d3.pdf>`_
+     |  is one form of feature visualization that allows us to visualize what CNN
+     |  filters are "looking for", by applying each filter to an input image and
+     |  updating the input image so as to maximize the activation of the filter of
+     |  interest (i.e. treating it as a gradient ascent task with activation as the
+     |  loss). The implementation is inspired by `this demo <https://blog.keras.io/category/demo.html>`_
+     |  by Francois Chollet.
+     |
+     |  Args:
+     |      model: A neural network model from `torchvision.models
+     |          <https://pytorch.org/docs/stable/torchvision/models.html>`_,
+     |          typically without the fully-connected part of the network.
+     |          e.g. torchvisions.alexnet(pretrained=True).features
+     |      img_size (int, optional, default=224): The size of an input image to be
+     |          optimized.
+     |      lr (float, optional, default=1.): The step size (or learning rate) of
+     |          the gradient ascent.
+     |      use_gpu (bool, optional, default=False): Use GPU if set to True and
+     |          `torch.cuda.is_available()`.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, model, img_size=224, lr=1.0, use_gpu=False)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |
+     |  deepdream(self, img_path, layer, filter_idx, lr=0.1, num_iter=20, figsize=(4, 4), title='DeepDream', return_output=False)
+     |      Creates DeepDream.
+     |
+     |      It applies the optimization on the image provided. The image is loaded
+     |      and made into a torch.Tensor that is compatible as the input to the
+     |      network.
+     |
+     |      Read the original blog post by Google for more information on
+     |      `DeepDream <https://ai.googleblog.com/2015/06/inceptionism-going-deeper-into-neural.html>`_.
+     |
+     |      Args:
+     |          img_path (str): A path to the image you want to apply DeepDream on
+     |          layer (torch.nn.modules.conv.Conv2d): The target Conv2d layer from
+     |              which the filter to be chosen, based on `filter_idx`.
+     |          filter_idx (int): The index of the target filter.
+     |          lr (float, optional, default=.1): The step size of optimization.
+     |          num_iter (int, optional, default=30): The number of iteration for
+     |              the gradient ascent operation.
+     |          figsize (tuple, optional, default=(4, 4)): The size of the plot.
+     |              Relevant in case 1 above.
+     |          title (str, optional default='Conv2d'): The title of the plot.
+     |          return_output (bool, optional, default=False): Returns the
+     |              output(s) of optimization if set to True.
+     |
+     |      Returns:
+     |          output (list of torch.Tensor): With dimentions
+     |              :math:`(num_iter, C, H, W)`. The size of the image is
+     |              determined by `img_size` attribute which defaults to 224.
+     |
+     |  optimize(self, layer, filter_idx, input_=None, num_iter=30)
+     |      Generates an image that maximally activates the target filter.
+     |
+     |      Args:
+     |          layer (torch.nn.modules.conv.Conv2d): The target Conv2d layer from
+     |              which the filter to be chosen, based on `filter_idx`.
+     |          filter_idx (int): The index of the target filter.
+     |          num_iter (int, optional, default=30): The number of iteration for
+     |              the gradient ascent operation.
+     |
+     |      Returns:
+     |          output (list of torch.Tensor): With dimentions
+     |              :math:`(num_iter, C, H, W)`. The size of the image is
+     |              determined by `img_size` attribute which defaults to 224.
+     |
+     |  visualize(self, layer, filter_idxs=None, lr=1.0, num_iter=30, num_subplots=4, figsize=(4, 4), title='Conv2d', return_output=False)
+     |      Optimizes for the target layer/filter and visualizes the output.
+     |
+     |      A method that combines optimization and visualization. There are
+     |      mainly 3 types of operations, given a target layer:
+     |
+     |      1. If `filter_idxs` is provided as an integer, it optimizes for the
+     |          filter specified and plots the output.
+     |      2. If `filter_idxs` is provided as a list of integers, it optimizes for
+     |          all the filters specified and plots the output.
+     |      3. if `filter_idx` is not provided, i.e. None, it randomly chooses
+     |          `num_subplots` number of filters from the layer provided and
+     |          plots the output.
+     |
+     |      It also returns the output of the optimization, if specified with
+     |      `return_output=True`.
+     |
+     |      Args:
+     |          layer (torch.nn.modules.conv.Conv2d): The target Conv2d layer from
+     |              which the filter to be chosen, based on `filter_idx`.
+     |          filter_idxs (int or list of int, optional, default=None): The index
+     |              or indecies of the target filter(s).
+     |          lr (float, optional, default=.1): The step size of optimization.
+     |          num_iter (int, optional, default=30): The number of iteration for
+     |              the gradient ascent operation.
+     |          num_subplots (int, optional, default=4): The number of filters to
+     |              optimize for and visualize. Relevant in case 3 above.
+     |          figsize (tuple, optional, default=(4, 4)): The size of the plot.
+     |              Relevant in case 1 above.
+     |          title (str, optional default='Conv2d'): The title of the plot.
+     |          return_output (bool, optional, default=False): Returns the
+     |              output(s) of optimization if set to True.
+     |
+     |
+     |      Returns:
+     |          For a single optimization (i.e. case 1 above):
+     |              output (list of torch.Tensor): With dimentions
+     |                  :math:`(num_iter, C, H, W)`. The size of the image is
+     |                  determined by `img_size` attribute which defaults to 224.
+     |          For multiple optimization (i.e. case 2 or 3 above):
+     |              output (list of list of torch.Tensor): With dimentions
+     |                  :math:`(num_subplots, num_iter, C, H, W)`. The size of the
+     |                  image is determined by `img_size` attribute which defaults
+     |                  to 224.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+     |
+     |  img_size
+     |
+     |  lr
+     |
+     |  use_gpu
+
+FILE
+    /Users/misao/Projects/personal/flashtorch/flashtorch/activmax/gradient_ascent.py
 ```
