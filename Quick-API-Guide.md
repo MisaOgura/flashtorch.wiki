@@ -340,6 +340,8 @@ FILE
     /Users/misao/Projects/personal/flashtorch/flashtorch/saliency/backprop.py
 ```
 
+### `flashtorch.saliency.gradient_ascent`
+
 ```terminal
 >>> import flashtorch
 >>> help(flashtorch.saliency.gradient_ascent)
