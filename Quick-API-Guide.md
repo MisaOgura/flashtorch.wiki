@@ -340,11 +340,11 @@ FILE
     /Users/misao/Projects/personal/flashtorch/flashtorch/saliency/backprop.py
 ```
 
-### `flashtorch.saliency.gradient_ascent`
+### `flashtorch.activmax.gradient_ascent`
 
 ```terminal
 >>> import flashtorch
->>> help(flashtorch.saliency.gradient_ascent)
+>>> help(flashtorch.activmax.gradient_ascent)
 Help on module flashtorch.activmax.gradient_ascent in flashtorch.activmax:
 
 NAME
