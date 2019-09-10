@@ -33,133 +33,121 @@ PACKAGE CONTENTS
 FUNCTIONS
     apply_transforms(image, size=224)
         Transforms a PIL image to torch.Tensor.
-
+        
         Applies a series of tranformations on PIL image including a conversion
         to a tensor. The returned tensor has a shape of :math:`(N, C, H, W)` and
         is ready to be used as an input to neural networks.
-
+        
         First the image is resized to 256, then cropped to 224. The `means` and
         `stds` for normalisation are taken from numbers used in ImageNet, as
         currently developing the package for visualizing pre-trained models.
-
+        
         The plan is to to expand this to handle custom size/mean/std.
-
+        
         Args:
             image (PIL.Image.Image or numpy array)
             size (int, optional, default=224): Desired size (width/height) of the
                 output tensor
-
+        
         Shape:
             Input: :math:`(C, H, W)` for numpy array
             Output: :math:`(N, C, H, W)`
-
+        
         Returns:
             torch.Tensor (torch.float32): Transformed image tensor
-
+        
         Note:
             Symbols used to describe dimensions:
                 - N: number of images in a batch
                 - C: number of channels
                 - H: height of the image
                 - W: width of the image
-
+    
     denormalize(tensor)
         Reverses the normalisation on a tensor.
-
+        
         Performs a reverse operation on a tensor, so the pixel value range is
         between 0 and 1. Useful for when plotting a tensor into an image.
-
+        
         Normalisation: (image - mean) / std
         Denormalisation: image * std + mean
-
+        
         Args:
             tensor (torch.Tensor, dtype=torch.float32): Normalized image tensor
-
+        
         Shape:
             Input: :math:`(N, C, H, W)`
             Output: :math:`(N, C, H, W)` (same shape as input)
-
+        
         Return:
             torch.Tensor (torch.float32): Demornalised image tensor with pixel
                 values between [0, 1]
-
+        
         Note:
             Symbols used to describe dimensions:
                 - N: number of images in a batch
                 - C: number of channels
                 - H: height of the image
                 - W: width of the image
-
+    
     format_for_plotting(tensor)
         Formats the shape of tensor for plotting.
-
+        
         Tensors typically have a shape of :math:`(N, C, H, W)` or :math:`(C, H, W)`
         which is not suitable for plotting as images. This function formats an
         input tensor :math:`(H, W, C)` for RGB and :math:`(H, W)` for mono-channel
         data.
-
+        
         Args:
             tensor (torch.Tensor, torch.float32): Image tensor
-
+        
         Shape:
             Input: :math:`(N, C, H, W)` or :math:`(C, H, W)`
             Output: :math:`(H, W, C)` or :math:`(H, W)`, respectively
-
+        
         Return:
             torch.Tensor (torch.float32): Formatted image tensor (detached)
-
+        
         Note:
             Symbols used to describe dimensions:
                 - N: number of images in a batch
                 - C: number of channels
                 - H: height of the image
                 - W: width of the image
-
+    
     load_image(image_path)
         Loads image as a PIL RGB image.
-
+        
         Args:
             image_path (str): A path to the image
-
+        
         Returns:
             An instance of PIL.Image.Image in RGB
-
-    standardize_and_clip(tensor, min_value=0.0, max_value=1.0)
+    
+    standardize_and_clip(tensor, min_value=0.0, max_value=1.0, saturation=0.1, brightness=0.5)
         Standardizes and clips input tensor.
-
-        Standardize the input tensor (mean = 0.0, std = 1.0), ensures std is 0.1
-        and clips it to values between min/max (default: 0.0/1.0).
-
+        
+        Standardizes the input tensor (mean = 0.0, std = 1.0). The color saturation
+        and brightness are adjusted, before tensor values are clipped to min/max
+        (default: 0.0/1.0).
+        
         Args:
             tensor (torch.Tensor):
             min_value (float, optional, default=0.0)
             max_value (float, optional, default=1.0)
-
+            saturation (float, optional, default=0.1)
+            brightness (float, optional, default=0.5)
+        
         Shape:
             Input: :math:`(C, H, W)`
             Output: Same as the input
-
+        
         Return:
             torch.Tensor (torch.float32): Normalised tensor with values between
                 [min_value, max_value]
 
-    visualize(input_, gradients, max_gradients, cmap='viridis', alpha=0.5)
-
 FILE
-    /Users/misao/Projects/personal/flashtorch/flashtorch/utils/__init__.py
-
-
->>> help(flashtorch.saliency)
-Help on package flashtorch.saliency in flashtorch:
-
-NAME
-    flashtorch.saliency
-
-PACKAGE CONTENTS
-    backprop
-
-FILE
-    /Users/misao/Projects/personal/flashtorch/flashtorch/saliency/__init__.py
+    /usr/local/lib/python3.6/dist-packages/flashtorch/utils/__init__.py
 ```
 
 ### `flashtorch.utils.imagenet`
