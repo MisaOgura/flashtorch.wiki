@@ -1,6 +1,4 @@
-A proper API guide is under construction!
-
-For now, below are available modules.
+Below are currently available modules.
 
 - `flashtorch.utils`: some useful utilility functions for data handling & transformation
   - [Available functions](#flashtorchutils)
